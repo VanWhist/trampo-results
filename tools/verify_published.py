@@ -180,11 +180,19 @@ def check_sporttech(comps, rows):
                 diffs.append('name')
             if bool(pre) != bool(r.get('pre2017')):
                 diffs.append('pre2017')
+            # 何本目か：その選手の枠の並び（Performance.Frames）のうち、使われた枠（State が 0 でない。
+            # 取り込まない技0の枠も含む）の中で何番目か
+            used = [x for x in (perf.get('Frames') or [])
+                    if (m['Frames'].get(str(x)) or {}).get('State', 0) != 0]
+            routine = used.index(fid) + 1 if fid in used else None
+            if routine != r.get('routine'):
+                diffs.append('routine')
             if diffs:
                 res.fail('%s f%d %s：%s' % (c['meet_id'], fid, r.get('athlete_name'), ', '.join(
                     '%s 原本%s／公開%s' % (k, want.get(k, {'rank': rank, 'round': STAGE_KIND.get(stage.get('Kind')),
                                                          'category': comp.get('Title'), 'name': names,
-                                                         'pre2017': pre}.get(k)), r.get(k if k != 'name' else 'athlete_name'))
+                                                         'pre2017': pre, 'routine': routine}.get(k)),
+                                          r.get(k if k != 'name' else 'athlete_name'))
                     for k in diffs)))
             else:
                 res.ok()

@@ -264,7 +264,7 @@ def extract(meet_dir, year, kind_label):
             'age_group': (comp.get('AgeGroup') or '').strip(),
             'round': round_label,
             'round_raw': kind,
-            'routine': None,        # 生JSONに本数の明示がないので後段で採番する
+            'routine': _routine_no(perf, fid, model['Frames']),
             'athlete_name': names[0] if len(names) == 1 else ' / '.join(names),
             'athlete_names': names,
             'club': clubs[0] if len(clubs) == 1 else ' / '.join(clubs),
@@ -317,15 +317,37 @@ def extract(meet_dir, year, kind_label):
     return competition, performances, judges, panels
 
 
-def _number_routines(performances):
-    """同一 Performance（＝同一選手・同一ステージ）内で本数を採番する。
+def _routine_no(perf, fid, frames):
+    """何本目か。Performance.Frames（その選手の演技の枠。1本目から順）の中で、この枠より前にある
+    使われた枠（State が 0 でない）の数＋1。
 
-    Frames は演技順に ID が振られているので FrameID 昇順でよい。
+    取り込まない枠（技数0の State 3/4）も「使われた枠」として数える。数えないと、1本目が技0で
+    除かれた選手の2本目が「1本目」になる（2026-12-11 に修正。全大会で117件）。State 0 の枠は
+    一度も使われていない枠（後ろに並ぶのがふつう。2015年のシンクロ決勝などで先頭に来る例が19件）
+    なので数えない。Frames に無い枠（実データでは無い）は None にして、後段で FrameID 順に数える。
     """
+    order = perf.get('Frames') or []
+    if int(fid) not in order:
+        return None
+    used = 0
+    for f in order:
+        if f == int(fid):
+            return used + 1
+        other = frames.get(str(f))
+        if other is not None and other.get('State') != 0:
+            used += 1
+    return None
+
+
+def _number_routines(performances):
+    """Performance.Frames から本数が決まらなかった枠だけ、同一 Performance（＝同一選手・同一ステージ）
+    内で FrameID 昇順に採番する（Frames は演技順に ID が振られている）。"""
     groups = {}
     for p in performances:
         groups.setdefault((p['stage_id'], p['perf_id_raw']), []).append(p)
     for items in groups.values():
+        if all(p['routine'] is not None for p in items):
+            continue
         for i, p in enumerate(sorted(items, key=lambda x: x['frame_id']), start=1):
             p['routine'] = i
 
