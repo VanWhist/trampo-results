@@ -8956,6 +8956,162 @@
   "sporttech|st-2026-11-20-5b5443|男子|決勝2": {
    "athletes": 7,
    "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|10才以下 女子|予選": {
+   "athletes": 68,
+   "rows": 68
+  },
+  "sporttech|st-2026-12-04-e9042b|10才以下 女子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|10才以下 男子|予選": {
+   "athletes": 33,
+   "rows": 33
+  },
+  "sporttech|st-2026-12-04-e9042b|10才以下 男子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|11-12才 女子|予選": {
+   "athletes": 79,
+   "rows": 79
+  },
+  "sporttech|st-2026-12-04-e9042b|11-12才 女子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|11-12才 男子|予選": {
+   "athletes": 49,
+   "rows": 49
+  },
+  "sporttech|st-2026-12-04-e9042b|11-12才 男子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|13-14才 女子|予選": {
+   "athletes": 84,
+   "rows": 84
+  },
+  "sporttech|st-2026-12-04-e9042b|13-14才 女子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|13-14才 男子|予選": {
+   "athletes": 47,
+   "rows": 47
+  },
+  "sporttech|st-2026-12-04-e9042b|13-14才 男子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|15-16才 女子|予選": {
+   "athletes": 46,
+   "rows": 46
+  },
+  "sporttech|st-2026-12-04-e9042b|15-16才 女子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|15-16才 男子|予選": {
+   "athletes": 37,
+   "rows": 37
+  },
+  "sporttech|st-2026-12-04-e9042b|15-16才 男子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|17-18才 女子|予選": {
+   "athletes": 33,
+   "rows": 33
+  },
+  "sporttech|st-2026-12-04-e9042b|17-18才 女子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|17-18才 男子|予選": {
+   "athletes": 29,
+   "rows": 29
+  },
+  "sporttech|st-2026-12-04-e9042b|17-18才 男子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|19-29才 女子|予選": {
+   "athletes": 24,
+   "rows": 24
+  },
+  "sporttech|st-2026-12-04-e9042b|19-29才 女子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|19-29才 男子|予選": {
+   "athletes": 21,
+   "rows": 21
+  },
+  "sporttech|st-2026-12-04-e9042b|19-29才 男子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|30-39才 女子|決勝": {
+   "athletes": 2,
+   "rows": 2
+  },
+  "sporttech|st-2026-12-04-e9042b|30-39才 男子|決勝": {
+   "athletes": 5,
+   "rows": 5
+  },
+  "sporttech|st-2026-12-04-e9042b|40-49才 女子|決勝": {
+   "athletes": 4,
+   "rows": 4
+  },
+  "sporttech|st-2026-12-04-e9042b|40-49才 男子|予選": {
+   "athletes": 10,
+   "rows": 10
+  },
+  "sporttech|st-2026-12-04-e9042b|40-49才 男子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|50才以上 女子|予選": {
+   "athletes": 12,
+   "rows": 12
+  },
+  "sporttech|st-2026-12-04-e9042b|50才以上 女子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|50才以上 男子|予選": {
+   "athletes": 13,
+   "rows": 13
+  },
+  "sporttech|st-2026-12-04-e9042b|50才以上 男子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|ジャパンオープン/全日本社会人 女子|予選": {
+   "athletes": 35,
+   "rows": 69
+  },
+  "sporttech|st-2026-12-04-e9042b|ジャパンオープン/全日本社会人 女子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|ジャパンオープン/全日本社会人 男子|予選": {
+   "athletes": 58,
+   "rows": 114
+  },
+  "sporttech|st-2026-12-04-e9042b|ジャパンオープン/全日本社会人 男子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|全日本社会人 女子|決勝": {
+   "athletes": 8,
+   "rows": 8
+  },
+  "sporttech|st-2026-12-04-e9042b|全日本社会人 男子|決勝": {
+   "athletes": 8,
+   "rows": 8
   }
  }
 }
