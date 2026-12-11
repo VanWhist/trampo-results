@@ -143,14 +143,15 @@ def check_sporttech(comps, rows):
             comp = m['Competitions'].get(str(stage.get('CompetitionID'))) or {}
             if comp.get('Discipline') != 0:
                 continue
-            expected[int(fid)] = (f, perf, stage, comp)
+            expected[int(fid)] = (f, perf, stage, comp, group.get('StageID'))
+        slot_cache = {}
         got = pub.get(c['meet_id'], {})
         for fid in sorted(set(expected) - set(got)):
             res.fail('%s f%d が公開されていない' % (c['meet_id'], fid))
         for fid in sorted(set(got) - set(expected)):
             res.fail('%s f%d が原本に無いのに公開されている' % (c['meet_id'], fid))
         for fid in sorted(set(expected) & set(got)):
-            f, perf, stage, comp = expected[fid]
+            f, perf, stage, comp, sid = expected[fid]
             r = got[fid]
             marks = [v for v in (f.get('ETotalsT_G') or {}).values() if v]
             no_exec = (marks and all(v in PLACEHOLDERS for v in marks) and not f.get('MarkTTT_G')
@@ -180,11 +181,23 @@ def check_sporttech(comps, rows):
                 diffs.append('name')
             if bool(pre) != bool(r.get('pre2017')):
                 diffs.append('pre2017')
-            # 何本目か：その選手の枠の並び（Performance.Frames）のうち、使われた枠（State が 0 でない。
-            # 取り込まない技0の枠も含む）の中で何番目か
-            used = [x for x in (perf.get('Frames') or [])
-                    if (m['Frames'].get(str(x)) or {}).get('State', 0) != 0]
-            routine = used.index(fid) + 1 if fid in used else None
+            # 何本目か：同じステージで、だれかが演技を終えた（State 2/3/4）枠の位置のうち、この枠の位置が
+            # 何番目か。ETL と同じ定義を別に書いたもの（定義そのものの正しさはここでは確かめられない）
+            if sid not in slot_cache:
+                pos = set()
+                for p2 in m['Performances'].values():
+                    if (m['Groups'].get(str(p2.get('GroupID'))) or {}).get('StageID') != sid:
+                        continue
+                    for k, x in enumerate(p2.get('Frames') or []):
+                        if (m['Frames'].get(str(x)) or {}).get('State') in (2, 3, 4):
+                            pos.add(k)
+                slot_cache[sid] = pos
+            frames_of = perf.get('Frames') or []
+            if fid in frames_of:
+                k = frames_of.index(fid)
+                routine = 1 + sum(1 for x in slot_cache[sid] if x < k)
+            else:
+                routine = None
             if routine != r.get('routine'):
                 diffs.append('routine')
             if diffs:

@@ -1,6 +1,6 @@
 # ETL検証レポート
 
-dataVersion: `2026-12-11-03`
+dataVersion: `2026-12-11-04`
 
 ```
 71900 records passed / 166 warnings / 0 errors

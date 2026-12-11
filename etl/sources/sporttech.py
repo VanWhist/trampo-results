@@ -198,6 +198,7 @@ def extract(meet_dir, year, kind_label):
         stage_panel[int(sid)] = ('%s|panel%s' % (meet_id, pid)) if pid is not None and pid >= 0 else None
 
     # ---- 演技 ---------------------------------------------------------------
+    stage_slots = _stage_slots(model, group_stage)
     performances = []
     for fid, frame in model['Frames'].items():
         state = frame.get('State')
@@ -264,7 +265,7 @@ def extract(meet_dir, year, kind_label):
             'age_group': (comp.get('AgeGroup') or '').strip(),
             'round': round_label,
             'round_raw': kind,
-            'routine': _routine_no(perf, fid, model['Frames']),
+            'routine': _routine_no(perf, fid, stage_slots.get(stage_id, set())),
             'athlete_name': names[0] if len(names) == 1 else ' / '.join(names),
             'athlete_names': names,
             'club': clubs[0] if len(clubs) == 1 else ' / '.join(clubs),
@@ -317,31 +318,45 @@ def extract(meet_dir, year, kind_label):
     return competition, performances, judges, panels
 
 
-def _routine_no(perf, fid, frames):
-    """何本目か。Performance.Frames（その選手の演技の枠。1本目から順）の中で、この枠より前にある
-    使われた枠（State が 0 でない）の数＋1。
+ENDED_STATES = (2, 3, 4)      # 演技を終えた枠（2＝終了・未公開、3＝公開、4＝失格）。1 は開始だけ、0 は未使用
 
-    取り込まない枠（技数0の State 3/4）も「使われた枠」として数える。数えないと、1本目が技0で
-    除かれた選手の2本目が「1本目」になる（2026-12-11 に修正。全大会で117件）。State 0 の枠は
-    一度も使われていない枠（後ろに並ぶのがふつう。2015年のシンクロ決勝などで先頭に来る例が19件）
-    なので数えない。Frames に無い枠（実データでは無い）は None にして、後段で FrameID 順に数える。
+
+def _stage_slots(model, group_stage):
+    """ステージごとに、だれかが演技を終えた枠の位置（Performance.Frames の何番目か。0始まり）の集合。"""
+    slots = {}
+    for perf in model['Performances'].values():
+        stage_id = group_stage.get(perf.get('GroupID'))
+        for i, f in enumerate(perf.get('Frames') or []):
+            fr = model['Frames'].get(str(f))
+            if fr is not None and fr.get('State') in ENDED_STATES:
+                slots.setdefault(stage_id, set()).add(i)
+    return slots
+
+
+def _routine_no(perf, fid, stage_slots):
+    """何本目か。このステージでだれかが演技を終えた枠の位置を順に並べたとき、この枠の位置が何番目か。
+
+    sporttech は1人の演技（Performance）に枠を順に持たせ（Frames。1本目の枠、2本目の枠…）、
+    使わなかった枠も残す。取り込むのは採点された枠だけなので、取り込んだ枠を数え直すと本目がずれる：
+      ・1本目が技0（State 3/4）で除かれた選手の2本目が「1本目」になる（例：2026川崎 鈴木 蒼大）
+      ・1本目を跳ばなかった（State 0）選手の2本目が「1本目」になる（例：2024川崎 田中 愛海）
+    一方、ステージ全員が2つ目の枠だけを使った決勝（2015年のシンクロ決勝）や、1つ目の枠を始めかけて
+    やめた決勝（2018-07-15、State 1）では、2つ目の枠が「1本目」。ステージ全体の使われ方で決めると
+    どれも説明がつく（2026-12-11 に修正）。Frames に無い枠（実データでは無い）は None にして、
+    後段で FrameID 順に数える。
     """
     order = perf.get('Frames') or []
     if int(fid) not in order:
         return None
-    used = 0
-    for f in order:
-        if f == int(fid):
-            return used + 1
-        other = frames.get(str(f))
-        if other is not None and other.get('State') != 0:
-            used += 1
-    return None
+    mine = order.index(int(fid))
+    used = sorted(stage_slots | {mine})
+    return used.index(mine) + 1
 
 
 def _number_routines(performances):
     """Performance.Frames から本数が決まらなかった枠だけ、同一 Performance（＝同一選手・同一ステージ）
-    内で FrameID 昇順に採番する（Frames は演技順に ID が振られている）。"""
+    内で FrameID 昇順に採番する（予備。実データでは使われない。FrameID の順は演技順と逆のことがある：
+    2025-09-27 の大会）。"""
     groups = {}
     for p in performances:
         groups.setdefault((p['stage_id'], p['perf_id_raw']), []).append(p)
